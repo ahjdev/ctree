@@ -1,16 +1,10 @@
 #include "ctree/tree.hpp"
 #include "ctree/options.hpp"
+#include <iostream>
+#include <filesystem>
 #ifdef _WIN32
 #include <windows.h>
 #endif
-#include <iostream>
-#include <string>
-#include <string_view>
-#include <vector>
-#include <algorithm>
-#include <filesystem>
-#include <optional>
-#include <stdexcept>
 
 int main(int argc, char* argv[])
 {
@@ -19,13 +13,13 @@ int main(int argc, char* argv[])
 #endif
     ctree::Options options(argc, argv);
 
-    if (!fs::exists(options.path))
+    if (!std::filesystem::exists(options.path))
     {
         std::cerr << "Error: path does not exist: " << options.path << '\n';
         return 1;
     }
 
-    if (!fs::is_directory(options.path))
+    if (!std::filesystem::is_directory(options.path))
     {
         std::cerr << "Error: path is not a directory\n";
         return 1;
